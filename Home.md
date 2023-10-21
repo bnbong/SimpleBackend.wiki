@@ -14,6 +14,8 @@
 
 # Docker Compose File
 
+## :24224: connect: connection refused 에러가 났을 경우,
+
 로그 드라이버로 fluentd를 물리는 부분이 각 컨테이너 logging 파트에 정의되어 있는데,
 
 ```bash
@@ -27,3 +29,7 @@
 상단에서 강조 표시한 `fluentd-async-connect: "true"` 옵션을 줘야 `Error response from daemon: failed to create task for container: failed to initialize logging driver: dial tcp [::1]:24224: connect: connection refused` 오류가 나지 않는다.
 
 만약 해당 옵션을 주지 않는다면 EFK stack container을 제외한 fluentd logging driver을 쓰는 컨테이너가 모두 죽어버린다.
+
+## Nginx network
+
+Nginx Proxy Manager(NPM)가 jenkins, kibana, heimdall 등의 유틸리티 서비스에 프록시를 줄 수 있도록 같은 네트워크로 묶어서 정의했다.
