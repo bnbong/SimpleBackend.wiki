@@ -42,3 +42,19 @@ SHOW GRANTS FOR ‘[유저]’@’[호스트]’;
 ```sql
 SHOW TABLES;
 ```
+
+# Database 복구
+1. 백업 파일을 컨테이너 내부로 복사
+```
+docker cp backups/mariadb/backup.sql {MariaDB 컨테이너이름}:/tmp/backup.sql
+```
+
+2. MariaDB 컨테이너 접속
+```
+docker exec -it {MariaDB 컨테이너이름} bash
+```
+
+3. 데이터베이스 복원
+```
+mysql -u ${MYSQL_USER} -p${MYSQL_PASSWORD} ${MYSQL_DATABASE} < /tmp/backup.sql
+```
